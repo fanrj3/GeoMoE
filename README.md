@@ -99,7 +99,7 @@ The DINOv2 backbone is resolved by `timm` on first use. Set `HF_HOME` and
 
 ## Weights
 
-Model binaries live in a separate Hugging Face Git/LFS repository and are
+Model binaries live in a separate [Hugging Face Git/LFS repository](https://huggingface.co/Frank0666/GeoMoE) and are
 intentionally absent from GitHub. Clone that repository as the ignored nested
 `weights/` checkout:
 
@@ -127,7 +127,7 @@ data/
     └── satellite/{layout.yaml,0,-1,...,-9}
 ```
 
-The canonical VIGOR-M bundle is directly usable after download. Dataset
+The canonical [VIGOR-M bundle](https://huggingface.co/datasets/Frank0666/VIGOR-M) is directly usable after download. Dataset
 maintainers can build it from the raw assets and the frozen experiment CSVs:
 
 ```bash
