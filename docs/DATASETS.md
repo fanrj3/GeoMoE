@@ -27,10 +27,11 @@ The loader also recognizes the legacy local names `Pano/`, `level/`, and
 
 ### Preparing the publishable bundle
 
-The reported same-area result is tied to a frozen split of 37,895 training and
-37,789 test queries. The historical generator included an absolute local path in
-its split hash, so regenerating the split after moving the data changes its
-membership. Publish the frozen CSV files; do not ask users to regenerate them.
+The reported same-area results use the released, frozen split containing 37,895
+training and 37,789 test queries. To reproduce these results exactly, use the
+provided `same_area_train.csv` and `same_area_test.csv` files without regenerating
+the split. These files define the official benchmark membership and are preserved
+unchanged during release preparation.
 
 Stage a release from the raw assets and those frozen CSV files:
 
