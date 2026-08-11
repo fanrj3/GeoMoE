@@ -15,6 +15,8 @@ coarse-to-fine beam search avoids exhaustive scoring at fine resolution. A small
 path residual calibrator (PRC), trained only on the official training split,
 reranks the final beam without test-time label adaptation.
 
+Visit the [project page](https://fanrj3.github.io/GeoMoE/) for an interactive overview, figures, and updates.
+
 ![GeoMoE overview](assets/experiment.svg)
 <!-- > **Figure slot:** paper teaser and qualitative overview (`assets/teaser.png`). -->
 
