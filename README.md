@@ -219,7 +219,7 @@ GeoMoE/
 ## Acknowledgements
 
 GeoMoE builds on DINOv2, `timm`, and the Sample4Geo dual-encoder training recipe.
-We thank the VIGOR-M and JustZoomIn authors and the maintainers of their source
+We thank the JustZoomIn authors and the maintainers of their source
 imagery. See [NOTICE.md](NOTICE.md) for redistribution and data attribution notes.
 
 ## License
