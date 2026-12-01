@@ -1,6 +1,8 @@
-# GeoMoE
+# [AAAI 2027] GeoMoE
 
 **Multi-scale mixture-of-experts for efficient hierarchical cross-view geo-localization**
+
+GeoMoE has been accepted to AAAI 2027.
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C.svg)](https://pytorch.org/)
 [![arXiv](https://img.shields.io/badge/arXiv-2608.01060-B31B1B.svg?logo=arxiv&logoColor=white)](https://arxiv.org/pdf/2608.01060)
