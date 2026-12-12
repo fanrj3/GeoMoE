@@ -24,8 +24,9 @@
     <link rel="preload" as="image" type="image/webp" href="assets/map-zoom/seattle-l1.webp">
     <link rel="preload" as="image" type="image/webp" href="assets/map-zoom/seattle-l2.webp">
     <link rel="preload" as="image" type="image/webp" href="assets/map-zoom/seattle-l3.webp">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261212d">
+    <script src="script.js?v=20261212c" defer></script>
+    <script src="demo.js?v=20261212c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -52,6 +53,8 @@
         </button>
 
         <div class="nav-links" id="site-navigation">
+          <a href="#video">Video</a>
+          <a href="#demo">Demo</a>
           <a href="#overview">Overview</a>
           <a href="#hierarchy">Hierarchy</a>
           <a href="#method">Method</a>
@@ -135,7 +138,7 @@
           </div>
           <div class="metric metric-accent">
             <strong>95.78<span>%</span></strong>
-            <p>R@40m on JustZoomIn</p>
+            <p>R@40m on Just Zoom In</p>
           </div>
           <div class="metric">
             <strong>5.27<span>%</span></strong>
@@ -144,10 +147,142 @@
         </div>
       </section>
 
+      <section class="section video-section" id="video" aria-labelledby="video-title">
+        <div class="shell">
+          <div class="section-heading section-heading-wide">
+            <div>
+              <p class="section-index">01 / Video</p>
+              <h2 id="video-title">GeoMoE in under two minutes.</h2>
+            </div>
+            <p class="section-summary">
+              An English overview of the task, the model and the coarse-to-fine
+              search. The demo below then runs that search on real descriptors.
+            </p>
+          </div>
+
+          <figure class="video-frame">
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster="assets/video/geomoe-en-poster.jpg"
+              width="1920"
+              height="1080"
+            >
+              <source src="assets/video/geomoe-en.mp4" type="video/mp4">
+            </video>
+            <figcaption>
+              <span>English narration, 1:44</span>
+              <a href="assets/video/geomoe-en.mp4" download>Download MP4 (16 MB)</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="shell">
+          <div class="section-heading section-heading-wide">
+            <div>
+              <p class="section-index">02 / Live demo</p>
+              <h2 id="demo-title">Localize a Seattle street view.</h2>
+            </div>
+            <p class="section-summary">
+              Pick any white dot, then run the search. Every similarity below is
+              computed in your browser from the released model's descriptors.
+            </p>
+          </div>
+
+          <div class="demo" data-demo>
+            <div class="demo-map-col">
+              <div class="demo-map">
+                <canvas data-demo-map role="img" aria-label="Satellite map of Seattle with 1,500 selectable street-view locations"></canvas>
+                <p class="demo-badge" data-demo-badge hidden></p>
+                <div class="demo-hover" data-demo-hover hidden>
+                  <img src="assets/demo/pano/0000.webp" alt="" width="640" height="320" loading="lazy">
+                </div>
+                <div class="demo-zoom" role="group" aria-label="Map zoom">
+                  <button type="button" data-demo-zoom="in" aria-label="Zoom in">+</button>
+                  <button type="button" data-demo-zoom="out" aria-label="Zoom out">&minus;</button>
+                  <button type="button" data-demo-zoom="reset" aria-label="Show all of Seattle">Fit</button>
+                </div>
+              </div>
+              <p class="demo-legend">
+                <span><i class="demo-key demo-key-on" aria-hidden="true"></i>1,500 selectable views</span>
+                <span><i class="demo-key" aria-hidden="true"></i><span data-demo-total>9,997</span> Seattle test panoramas</span>
+                <span class="demo-hint" data-demo-hint>Ctrl + scroll to zoom, drag to pan</span>
+              </p>
+            </div>
+
+            <div class="demo-panel">
+              <p class="demo-loading" data-demo-loading>Loading Seattle's descriptors&hellip;</p>
+              <div class="demo-query" data-demo-query hidden>
+                <figure class="demo-pano">
+                  <img data-demo-pano src="assets/demo/pano/0000.webp" alt="Selected street-view panorama" width="640" height="320" loading="lazy">
+                  <figcaption>
+                    <span data-demo-coords></span>
+                    <button type="button" class="demo-link" data-demo-random>Another view</button>
+                  </figcaption>
+                </figure>
+                <button type="button" class="step-button step-button-next demo-run" data-demo-run>Localize this view</button>
+              </div>
+
+              <ol class="demo-steps" aria-label="Search steps">
+                <li class="demo-step" data-step="encode">
+                  <button type="button" class="demo-step-head" data-step-head aria-expanded="false" disabled>
+                    <span class="demo-step-name">Encode and route</span>
+                    <span class="demo-step-sum" data-step-sum></span>
+                  </button>
+                  <div class="demo-step-body" data-step-body hidden></div>
+                </li>
+                <li class="demo-step" data-step="l1">
+                  <button type="button" class="demo-step-head" data-step-head aria-expanded="false" disabled>
+                    <span class="demo-step-name">L1 windows</span>
+                    <span class="demo-step-sum" data-step-sum></span>
+                  </button>
+                  <div class="demo-step-body" data-step-body hidden></div>
+                </li>
+                <li class="demo-step" data-step="l2">
+                  <button type="button" class="demo-step-head" data-step-head aria-expanded="false" disabled>
+                    <span class="demo-step-name">L2 tiles</span>
+                    <span class="demo-step-sum" data-step-sum></span>
+                  </button>
+                  <div class="demo-step-body" data-step-body hidden></div>
+                </li>
+                <li class="demo-step" data-step="l3">
+                  <button type="button" class="demo-step-head" data-step-head aria-expanded="false" disabled>
+                    <span class="demo-step-name">L3 tiles</span>
+                    <span class="demo-step-sum" data-step-sum></span>
+                  </button>
+                  <div class="demo-step-body" data-step-body hidden></div>
+                </li>
+                <li class="demo-step" data-step="result">
+                  <button type="button" class="demo-step-head" data-step-head aria-expanded="false" disabled>
+                    <span class="demo-step-name">Result</span>
+                    <span class="demo-step-sum" data-step-sum></span>
+                  </button>
+                  <div class="demo-step-body" data-step-body hidden></div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <p class="demo-note">
+            The descriptors are the released checkpoint's outputs on Seattle's
+            test split, stored at 8-bit precision. The page runs the paper's
+            K&nbsp;=&nbsp;4 beam at temperature 0.07 within Seattle's own
+            galleries and without the residual calibrator, so the scores shown
+            are beam path scores. The selectable views are drawn at random from
+            the Seattle panoramas this search places in the correct L3 tile; it
+            does so for 62.4% of all 9,997. Router weights were recorded from
+            the same forward pass.
+          </p>
+        </div>
+      </section>
+
       <section class="section" id="overview" aria-labelledby="overview-title">
         <div class="shell editorial-grid">
           <div class="section-heading">
-            <p class="section-index">01 / Overview</p>
+            <p class="section-index">03 / Overview</p>
             <h2 id="overview-title">Global embeddings.<br>Local search.</h2>
           </div>
           <div class="abstract-copy">
@@ -247,7 +382,7 @@
 
           <div class="shell geo-ui">
             <div class="geo-copy">
-              <p class="section-index">02 / Geographic hierarchy</p>
+              <p class="section-index">04 / Geographic hierarchy</p>
               <h2 id="hierarchy-title">From city scale<br>to a single place.</h2>
               <p>
                 VIGOR-M preserves each city as a continuous surface served by an
@@ -300,7 +435,7 @@
         <div class="shell">
           <div class="section-heading section-heading-wide">
             <div>
-              <p class="section-index">03 / Method</p>
+              <p class="section-index">05 / Method</p>
               <h2 id="method-title">One encoder across every scale.</h2>
             </div>
             <p class="section-summary">
@@ -310,133 +445,249 @@
             </p>
           </div>
 
-          <figure class="paper-figure method-figure">
-            <img
-              src="assets/pipeline.svg"
-              alt="GeoMoE architecture, multi-scale training, sparse expert routing, and hierarchical retrieval pipeline"
-              width="2016"
-              height="906"
-              loading="lazy"
-            >
-          </figure>
+          <div class="method-layout" data-method>
+            <figure class="paper-figure method-figure">
+              <div class="method-canvas">
+                <img
+                  src="assets/pipeline.svg"
+                  alt="GeoMoE architecture, multi-scale training, sparse expert routing, and hierarchical retrieval pipeline"
+                  width="2016"
+                  height="906"
+                  loading="lazy"
+                >
+                <span class="method-region" data-region="a" style="--x: 0%; --w: 39%" aria-hidden="true"></span>
+                <span class="method-region" data-region="b" style="--x: 39%; --w: 27%" aria-hidden="true"></span>
+                <span class="method-region" data-region="c" style="--x: 66%; --w: 34%" aria-hidden="true"></span>
+              </div>
+              <figcaption>
+                Select a stage below to isolate it in the figure.
+                <a href="assets/pipeline.svg">Open full size</a>
+              </figcaption>
+            </figure>
 
-          <div class="method-steps">
-            <article>
-              <span class="step-number">01</span>
-              <h3>Align scales globally</h3>
-              <p>
-                Level-wise InfoNCE trains one dual encoder while keeping
-                negatives within the same physical scale.
-              </p>
-            </article>
-            <article>
-              <span class="step-number">02</span>
-              <h3>Route content sparsely</h3>
-              <p>
-                The final Transformer FFN routes each token through the best two
-                of five learned experts.
-              </p>
-            </article>
-            <article>
-              <span class="step-number">03</span>
-              <h3>Search coarse to fine</h3>
-              <p>
-                A K=4 probabilistic beam expands parent-child paths before a
-                train-only residual calibrator reranks the finalists.
-              </p>
-            </article>
+            <div class="method-steps">
+              <button class="method-step" type="button" data-stage="a" aria-pressed="false">
+                <span class="step-number">(a)</span>
+                <span class="method-step-title">Align scales globally</span>
+                <span class="method-step-text">
+                  Level-wise InfoNCE trains one dual encoder while keeping
+                  negatives within the same physical scale.
+                </span>
+              </button>
+              <button class="method-step" type="button" data-stage="b" aria-pressed="false">
+                <span class="step-number">(b)</span>
+                <span class="method-step-title">Route content sparsely</span>
+                <span class="method-step-text">
+                  An image-level router reads the CLS token and sends each image
+                  through the best two of five learned experts.
+                </span>
+              </button>
+              <button class="method-step" type="button" data-stage="c" aria-pressed="false">
+                <span class="step-number">(c)</span>
+                <span class="method-step-title">Search coarse to fine</span>
+                <span class="method-step-text">
+                  A K=4 probabilistic beam expands parent-child paths before a
+                  train-only residual calibrator reranks the finalists.
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="results" aria-labelledby="results-title">
+      <section class="section results-section" id="results" aria-labelledby="results-title" data-results>
         <div class="shell">
           <div class="section-heading section-heading-wide">
             <div>
-              <p class="section-index">04 / Results</p>
+              <p class="section-index">06 / Results</p>
               <h2 id="results-title">Accurate without exhaustive search.</h2>
             </div>
             <p class="section-summary">
               Released B11/E5 Top-2 checkpoint, fixed K=4 beam, and PRC fitted
-              only on the official training split.
+              only on the official training split. Pick a method to trace it
+              through both charts and the tables.
             </p>
           </div>
 
-          <div class="result-tables">
-            <article class="result-block">
-              <div class="result-title">
-                <div>
-                  <p>New benchmark</p>
-                  <h3>VIGOR-M</h3>
-                </div>
-                <strong>37,789 <span>queries</span></strong>
-              </div>
-              <div class="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">R@1</th>
-                      <th scope="col">R@100m</th>
-                      <th scope="col">R@200m</th>
-                      <th scope="col">R@300m</th>
-                      <th scope="col">Median</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>62.39%</td>
-                      <td>77.82%</td>
-                      <td>84.30%</td>
-                      <td>86.86%</td>
-                      <td>52.33 m</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-
-            <article class="result-block">
-              <div class="result-title">
-                <div>
-                  <p>Large-area benchmark</p>
-                  <h3>JustZoomIn</h3>
-                </div>
-                <strong>30,956 <span>queries</span></strong>
-              </div>
-              <div class="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">R@1</th>
-                      <th scope="col">R@40m</th>
-                      <th scope="col">R@50m</th>
-                      <th scope="col">R@100m</th>
-                      <th scope="col">Median</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>81.71%</td>
-                      <td>95.78%</td>
-                      <td>96.32%</td>
-                      <td>97.68%</td>
-                      <td>16.43 m</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
+          <div class="method-picker" role="group" aria-label="Highlight a method">
+            <button type="button" data-method-key="geomoe" aria-pressed="true">GeoMoE</button>
+            <button type="button" data-method-key="mlj" aria-pressed="false">MLJ (Dense)</button>
+            <button type="button" data-method-key="singeo" aria-pressed="false">SinGeo</button>
+            <button type="button" data-method-key="epbev" aria-pressed="false">EP-BEV</button>
+            <button type="button" data-method-key="sample4geo" aria-pressed="false">Sample4Geo</button>
+            <button type="button" data-method-key="transgeo" aria-pressed="false">TransGeo</button>
+            <button type="button" data-method-key="saig" aria-pressed="false">SAIG</button>
+            <button type="button" data-method-key="vimgeo" aria-pressed="false">VimGeo</button>
+            <button type="button" data-method-key="jzi" aria-pressed="false">Just Zoom In</button>
           </div>
 
-          <figure class="paper-figure efficiency-figure">
-            <img
-              src="assets/flag.svg"
-              alt="Accuracy and search efficiency comparisons for GeoMoE on VIGOR-M and JustZoomIn"
-              width="1020"
-              height="628"
-              loading="lazy"
-            >
-          </figure>
+          <div class="charts">
+            <figure class="chart-figure">
+              <figcaption>
+                <strong class="chart-title">Accuracy against matching cost</strong>
+                <span>VIGOR-M R@1 (%) against descriptor-matching computations, MMAC per query, log<sub>2</sub> scale.</span>
+              </figcaption>
+              <div class="chart" data-chart="efficiency"></div>
+            </figure>
+            <figure class="chart-figure">
+              <figcaption>
+                <strong class="chart-title">Accuracy across resolutions</strong>
+                <span>VIGOR-M R@1 (%) on six galleries. Half-step levels are withheld from training; baselines are trained on L3.</span>
+              </figcaption>
+              <div class="chart" data-chart="resolution"></div>
+            </figure>
+          </div>
+
+          <div class="tables" data-tables>
+            <div class="table-tabs" role="tablist" aria-label="Result tables">
+              <button type="button" role="tab" id="tab-main" aria-controls="table-main" aria-selected="true">Main results</button>
+              <button type="button" role="tab" id="tab-resolution" aria-controls="table-resolution" aria-selected="false" tabindex="-1">Cross-resolution</button>
+              <button type="button" role="tab" id="tab-efficiency" aria-controls="table-efficiency" aria-selected="false" tabindex="-1">Efficiency</button>
+              <button type="button" role="tab" id="tab-modules" aria-controls="table-modules" aria-selected="false" tabindex="-1">Module ablation</button>
+              <button type="button" role="tab" id="tab-moe" aria-controls="table-moe" aria-selected="false" tabindex="-1">MoE ablation</button>
+            </div>
+
+            <div class="table-panel" role="tabpanel" id="table-main" aria-labelledby="tab-main" tabindex="0">
+              <p class="table-caption">Hierarchical localization on Just Zoom In and VIGOR-M. Recall in %, median top-1 error in metres. Best values are reversed, second best underlined.</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col" rowspan="2">Method</th>
+                      <th scope="colgroup" colspan="5">Just Zoom In</th>
+                      <th scope="colgroup" colspan="5">VIGOR-M</th>
+                    </tr>
+                    <tr>
+                      <th scope="col">R@1</th><th scope="col">R@40m</th><th scope="col">R@50m</th><th scope="col">R@100m</th><th scope="col">Median</th>
+                      <th scope="col">R@1</th><th scope="col">R@100m</th><th scope="col">R@200m</th><th scope="col">R@300m</th><th scope="col">Median</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-method="transgeo"><th scope="row">TransGeo <span class="venue-tag">CVPR'22</span></th><td>61.01</td><td>82.17</td><td>85.67</td><td>92.17</td><td>19.37</td><td>39.60</td><td>50.07</td><td>57.85</td><td>62.03</td><td>99.55</td></tr>
+                    <tr data-method="saig"><th scope="row">SAIG-D <span class="venue-tag">arXiv'23</span></th><td>61.34</td><td>78.83</td><td>81.33</td><td>86.84</td><td>19.18</td><td>36.69</td><td>46.69</td><td>53.92</td><td>57.70</td><td>133.36</td></tr>
+                    <tr data-method="sample4geo"><th scope="row">Sample4Geo <span class="venue-tag">ICCV'23</span></th><td>64.77</td><td>82.32</td><td>84.98</td><td>89.80</td><td>18.64</td><td>52.14</td><td>63.56</td><td>70.50</td><td>74.06</td><td>60.65</td></tr>
+                    <tr data-method="epbev"><th scope="row">EP-BEV <span class="venue-tag">ECCV'24</span></th><td>65.67</td><td>83.83</td><td>86.48</td><td>91.71</td><td>18.47</td><td>58.82</td><td>71.14</td><td>77.62</td><td class="second">80.70</td><td>54.20</td></tr>
+                    <tr data-method="vimgeo"><th scope="row">VimGeo <span class="venue-tag">IJCAI'25</span></th><td>44.74</td><td>63.87</td><td>68.71</td><td>80.76</td><td>25.34</td><td>27.74</td><td>35.88</td><td>44.33</td><td>49.92</td><td>301.67</td></tr>
+                    <tr data-method="singeo"><th scope="row">SinGeo <span class="venue-tag">CVPR'26</span></th><td class="second">79.95</td><td class="second">93.01</td><td class="second">93.63</td><td class="second">95.00</td><td class="second">16.61</td><td class="second">59.27</td><td class="second">72.54</td><td class="second">77.94</td><td>80.21</td><td class="second">53.95</td></tr>
+                    <tr data-method="jzi"><th scope="row">Just Zoom In <span class="venue-tag">arXiv'26</span></th><td>70.55</td><td>90.16</td><td>91.57</td><td>94.66</td><td>17.57</td><td>35.13</td><td>64.08</td><td>74.79</td><td>79.37</td><td>65.61</td></tr>
+                    <tr data-method="geomoe" class="is-ours"><th scope="row">GeoMoE (ours)</th><td class="best">81.71</td><td class="best">95.78</td><td class="best">96.32</td><td class="best">97.68</td><td class="best">16.43</td><td class="best">62.39</td><td class="best">77.82</td><td class="best">84.30</td><td class="best">86.86</td><td class="best">52.33</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-panel" role="tabpanel" id="table-resolution" aria-labelledby="tab-resolution" tabindex="0" hidden>
+              <p class="table-caption">Cross-resolution R@1 (%) on VIGOR-M. Baselines are trained on L3; MLJ (Dense) and GeoMoE use L1, L2 and L3, and half-step levels are withheld.</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Method</th>
+                      <th scope="col" class="lvl-l1">L1</th><th scope="col">L1.5</th><th scope="col" class="lvl-l2">L2</th><th scope="col">L2.5</th><th scope="col" class="lvl-l3">L3</th><th scope="col">L3.5</th>
+                    </tr>
+                    <tr class="row-meta">
+                      <th scope="row">Tile width (m)</th><td>1724.9</td><td>862.5</td><td>431.2</td><td>215.8</td><td>107.9</td><td>53.8</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-group"><th scope="rowgroup" colspan="7">Standard single-scale training (L3)</th></tr>
+                    <tr data-method="transgeo"><th scope="row">TransGeo</th><td>8.47</td><td>6.91</td><td>7.37</td><td>13.61</td><td>39.60</td><td>6.71</td></tr>
+                    <tr data-method="saig"><th scope="row">SAIG-S</th><td>3.31</td><td>2.20</td><td>3.38</td><td>10.57</td><td>36.69</td><td>2.87</td></tr>
+                    <tr data-method="sample4geo"><th scope="row">Sample4Geo</th><td>3.96</td><td>2.80</td><td>4.99</td><td>23.99</td><td>52.14</td><td>10.00</td></tr>
+                    <tr data-method="epbev"><th scope="row">EP-BEV</th><td>4.16</td><td>2.83</td><td>5.32</td><td>26.40</td><td>58.82</td><td class="second">18.61</td></tr>
+                    <tr data-method="vimgeo"><th scope="row">VimGeo</th><td>7.70</td><td>6.30</td><td>7.30</td><td>13.20</td><td>27.74</td><td>4.20</td></tr>
+                    <tr data-method="singeo"><th scope="row">SinGeo</th><td>1.61</td><td>0.95</td><td>1.89</td><td>25.56</td><td class="second">59.27</td><td>11.80</td></tr>
+                    <tr class="row-group"><th scope="rowgroup" colspan="7">Joint multi-scale training (L1/L2/L3)</th></tr>
+                    <tr data-method="mlj"><th scope="row">MLJ (Dense)</th><td class="second">48.11</td><td class="second">59.35</td><td class="second">71.43</td><td class="second">45.39</td><td>51.67</td><td>8.24</td></tr>
+                    <tr data-method="geomoe" class="is-ours"><th scope="row">GeoMoE (ours)</th><td class="best">79.22</td><td class="best">59.86</td><td class="best">79.20</td><td class="best">49.40</td><td class="best">63.01</td><td class="best">20.63</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-panel" role="tabpanel" id="table-efficiency" aria-labelledby="tab-efficiency" tabindex="0" hidden>
+              <p class="table-caption">Query-time accuracy and efficiency on VIGOR-M. DMC is descriptor-matching computation in MMAC per query; GeoMoE-G is greedy retrieval, GeoMoE-B the K = 4 beam.</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">DMC (MMAC/query)</th><th scope="col">R@1 (%)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr data-method="geomoe" class="is-ours"><th scope="row">GeoMoE-G (greedy)</th><td class="best">0.811</td><td>61.13</td></tr>
+                    <tr data-method="geomoe" class="is-ours"><th scope="row">GeoMoE-B (beam)</th><td class="best">0.885</td><td class="best">62.39</td></tr>
+                    <tr data-method="saig"><th scope="row">SAIG-S</th><td>6.291</td><td>36.69</td></tr>
+                    <tr data-method="transgeo"><th scope="row">TransGeo</th><td>16.384</td><td>39.60</td></tr>
+                    <tr data-method="sample4geo"><th scope="row">Sample4Geo</th><td>16.777</td><td>52.14</td></tr>
+                    <tr data-method="singeo"><th scope="row">SinGeo</th><td>16.777</td><td>59.27</td></tr>
+                    <tr data-method="epbev"><th scope="row">EP-BEV</th><td>33.554</td><td>58.82</td></tr>
+                    <tr data-method="vimgeo"><th scope="row">VimGeo</th><td>157.286</td><td>27.74</td></tr>
+                    <tr data-method="jzi"><th scope="row">Just Zoom In</th><td>1789.49</td><td>35.13</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-panel" role="tabpanel" id="table-modules" aria-labelledby="tab-modules" tabindex="0" hidden>
+              <p class="table-caption">Incremental module ablation on VIGOR-M. Rows A to C use greedy retrieval (K = 1) and D uses K = 4. Parentheses give the change from the previous row.</p>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">ID</th><th scope="col">Setting</th><th scope="col">R@1 (%)</th><th scope="col">R@100m (%)</th><th scope="col">Median (m)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">A</th><td class="text-cell">3 × Sample4Geo</td><td>50.24</td><td>62.15</td><td>63.89</td></tr>
+                    <tr data-method="mlj"><th scope="row">B</th><td class="text-cell">MLJ</td><td>57.76 <span class="delta">(+7.52)</span></td><td>72.98 <span class="delta">(+10.83)</span></td><td>55.42 <span class="delta">(−8.47)</span></td></tr>
+                    <tr><th scope="row">C</th><td class="text-cell">B + MoE</td><td>61.13 <span class="delta">(+3.37)</span></td><td>76.45 <span class="delta">(+3.47)</span></td><td>53.17 <span class="delta">(−2.25)</span></td></tr>
+                    <tr data-method="geomoe" class="is-ours"><th scope="row">D</th><td class="text-cell">C + Beam + PRC</td><td class="best">62.39 <span class="delta">(+1.26)</span></td><td class="best">77.82 <span class="delta">(+1.37)</span></td><td class="best">52.33 <span class="delta">(−0.84)</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-panel" role="tabpanel" id="table-moe" aria-labelledby="tab-moe" tabindex="0" hidden>
+              <p class="table-caption">Expert-count and MoE-depth sweeps on VIGOR-M with greedy retrieval and Top-2 routing. The expert sweep fixes one block-11 MoE layer; the depth sweep fixes four experts.</p>
+              <div class="table-pair">
+                <div class="table-scroll">
+                  <table>
+                    <thead><tr><th scope="col">Experts</th><th scope="col">R@1 (%)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">2</th><td>60.27</td></tr>
+                      <tr><th scope="row">3</th><td>60.93</td></tr>
+                      <tr><th scope="row">4</th><td>61.09</td></tr>
+                      <tr><th scope="row">5</th><td class="best">61.13</td></tr>
+                      <tr><th scope="row">6</th><td>60.76</td></tr>
+                      <tr><th scope="row">7</th><td>58.92</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead><tr><th scope="col">MoE layers (blocks)</th><th scope="col">R@1 (%)</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">5 (7–11)</th><td>60.35</td></tr>
+                      <tr><th scope="row">4 (8–11)</th><td>60.94</td></tr>
+                      <tr><th scope="row">3 (9–11)</th><td>60.79</td></tr>
+                      <tr><th scope="row">2 (10–11)</th><td class="best">61.33</td></tr>
+                      <tr><th scope="row">1 (11)</th><td>61.13</td></tr>
+                      <tr><th scope="row">0 (no MoE)</th><td>57.76</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          <details class="figure-disclosure">
+            <summary>Show the paper's efficiency figure</summary>
+            <figure class="paper-figure">
+              <img
+                src="assets/flag.svg"
+                alt="Accuracy and search efficiency comparisons for GeoMoE on VIGOR-M and Just Zoom In"
+                width="1020"
+                height="628"
+                loading="lazy"
+              >
+            </figure>
+          </details>
         </div>
       </section>
 
@@ -444,7 +695,7 @@
         <div class="shell">
           <div class="dataset-intro">
             <div class="section-heading">
-              <p class="section-index">05 / Dataset</p>
+              <p class="section-index">07 / Dataset</p>
               <h2 id="dataset-title">VIGOR-M</h2>
             </div>
             <div class="dataset-copy">
@@ -485,7 +736,7 @@
       <section class="section citation-section" id="citation" aria-labelledby="citation-title">
         <div class="shell citation-layout">
           <div class="section-heading citation-intro">
-            <p class="section-index">06 / Citation</p>
+            <p class="section-index">08 / Citation</p>
             <h2 id="citation-title">Cite GeoMoE.</h2>
             <p class="citation-note">
               If GeoMoE or VIGOR-M supports your research, please cite the
